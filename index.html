@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cavio | Cashier Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="cashier-layout">
+        <aside class="sidebar">
+            <div class="logo">🧾 Cavio Cashier</div>
+            <nav>
+                <button class="nav-btn active" data-tab="orders">📋 Orders</button>
+                <button class="nav-btn" data-tab="notifications">🔔 Notifications</button>
+                <button class="nav-btn" data-tab="manual">➕ Manual Order</button>
+            </nav>
+            <div class="pending-count" id="pendingCount">
+                <span class="count-number">0</span>
+                <span class="count-label">Pending Orders</span>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="top-bar">
+                <h1 id="tabTitle">Active Orders</h1>
+                <div class="system-status">
+                    <span class="status-dot online"></span>
+                    System Active
+                </div>
+            </header>
+
+            <section id="ordersTab" class="tab-content active">
+                <div class="orders-filter">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending_cashier">⏳ Pending</button>
+                    <button class="filter-btn" data-filter="preparing">👨‍🍳 Preparing</button>
+                    <button class="filter-btn" data-filter="ready_for_pickup">✅ Ready</button>
+                    <button class="filter-btn" data-filter="on_the_way">🚴 On The Way</button>
+                    <button class="filter-btn" data-filter="delivered">✅ Delivered</button>
+                </div>
+                <div class="orders-grid" id="ordersGrid">
+                    <!-- Orders will be injected here -->
+                </div>
+            </section>
+
+            <section id="notificationsTab" class="tab-content">
+                <div class="notifications-header">
+                    <h2>📬 Notification History</h2>
+                    <button class="btn btn-secondary" id="clearAllNotifsBtn">🗑️ Clear All</button>
+                </div>
+                <div class="notifications-list" id="notificationsList">
+                    <!-- Notifications will be injected here -->
+                </div>
+            </section>
+
+            <section id="manualTab" class="tab-content">
+                <div class="manual-order-container">
+                    <!-- Left Side: Menu Grid -->
+                    <div class="manual-menu-section">
+                        <div class="menu-header-bar">
+                            <h2>📋 Select Items</h2>
+                            <div class="category-tabs" id="manualCategoryTabs">
+                                <button class="cat-tab active" data-category="coffee">☕ Coffee</button>
+                                <button class="cat-tab" data-category="drinks">🥤 Drinks</button>
+                                <button class="cat-tab" data-category="food">🥐 Food</button>
+                                <button class="cat-tab" data-category="desserts">🍰 Desserts</button>
+                            </div>
+                        </div>
+                        <div class="manual-menu-grid" id="manualMenuGrid">
+                            <!-- Products will be injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Order Summary -->
+                    <div class="manual-order-summary">
+                        <h2>🧾 Order Details</h2>
+
+                        <!-- Table Selection -->
+                        <div class="form-group table-select-group">
+                            <label>🪑 Table Number</label>
+                            <select id="manualTable">
+                                <option value="">-- Select Table --</option>
+                                <option value="1">Table 1</option>
+                                <option value="2">Table 2</option>
+                                <option value="3">Table 3</option>
+                                <option value="4">Table 4</option>
+                                <option value="5">Table 5</option>
+                                <option value="6">Table 6</option>
+                                <option value="7">Table 7</option>
+                                <option value="8">Table 8</option>
+                                <option value="9">Table 9</option>
+                                <option value="10">Table 10</option>
+                                <option value="takeaway">🥡 Takeaway</option>
+                            </select>
+                        </div>
+
+                        <!-- Order Items -->
+                        <div class="order-items-section">
+                            <h3>Order Items</h3>
+                            <div class="current-manual-items" id="manualItemsList">
+                                <p class="empty-list">No items added yet</p>
+                            </div>
+                        </div>
+
+                        <!-- Order Footer -->
+                        <div class="manual-footer">
+                            <div class="total">Total: <span id="manualTotal">0.00 EGP</span></div>
+                            <button class="btn btn-success" id="placeManualBtn" disabled>🍳 Send to Kitchen</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationOverlay" class="notification-overlay">
+        <div class="notification-modal">
+            <div class="notification-header">
+                <span class="bell-icon">🔔</span>
+                <h2>New Order Received!</h2>
+            </div>
+            <div class="notification-body" id="notifBody">
+                <!-- Order details will be injected here -->
+            </div>
+            <button class="btn btn-primary btn-large" id="acknowledgeBtn">✓ Acknowledge</button>
+        </div>
+    </div>
+
+
+
+    <!-- Notification Sound -->
+    <audio id="notifSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"
+        loop></audio>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
